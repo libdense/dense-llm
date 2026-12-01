@@ -1,0 +1,61 @@
+# Example corpus spec for tools/prepare.py.
+#
+# Copy this file next to your own folders, point each [[source]] at them,
+# and run:
+#   python3 tools/prepare.py examples/corpus/spec-memo.toml --out corpora/example-memo
+#
+# Paths are relative to this file.
+
+name = "example-memo"
+
+# Documents are cut into chunks of at most this many characters (at a
+# newline when possible). The chunks with the smallest content hashes go to
+# validation until val_fraction of the text is held out.
+chunk_chars = 1024
+val_fraction = 0.1
+
+# Written between documents, and wherever a held-out chunk was removed.
+separator = "\n\n"
+
+# Allowed characters: printable ASCII, newline and tab, plus extra_chars.
+charset = "ascii"
+extra_chars = ""
+
+# Replacements applied before the character check, in order. Each one is
+# counted in the report. Available: newlines, bom, typographic, tabs4.
+maps = ["newlines", "bom", "typographic"]
+
+# "error" stops on any character still outside the set and lists them.
+# "drop" removes them and counts each one in the report.
+on_unknown = "error"
+
+# Skip files whose text (after maps) is identical to one already read.
+dedupe = true
+
+# "charset" gives every allowed character a token, so anything typed into
+# the page is read as itself. "corpus" keeps only characters that occur.
+vocab = "charset"
+
+# Restate the first lines of each document (up to memo_chars) on a marked
+# line after every memo_every characters. The page does the same at run
+# time, so the model always has the setup of the document in view.
+memo_every = 400
+memo_chars = 160
+
+[[source]]
+name = "notes"
+path = "notes"
+include = ["*.md"]
+
+[[source]]
+name = "code"
+path = "code"
+include = ["*.c", "*.h"]
+
+# repeat writes a source's training chunks this many times, to weight it
+# more heavily. Validation chunks are never repeated.
+[[source]]
+name = "chat"
+path = "chat"
+include = ["*.txt"]
+repeat = 2

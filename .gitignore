@@ -1,0 +1,11 @@
+# Prepared corpora and raw text stay local: they may hold private data.
+#corpora/
+#data/
+
+# Training runs and scratch output.
+runs/
+*.png
+!docs/*.png
+
+__pycache__/
+*.pyc

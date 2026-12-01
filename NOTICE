@@ -1,0 +1,9 @@
+dense-lm
+Copyright 2026 Merlin Numa <https://yggengine.com/contact> <https://github.com/libdense/dense-lm>
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The models in models/shakespeare and models/shakespeare-tiny were trained on
+TinyShakespeare, a public domain collection of Shakespeare's works, as
+distributed at https://github.com/karpathy/char-rnn. The text itself is not
+included in this repository.

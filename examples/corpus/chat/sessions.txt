@@ -1,0 +1,45 @@
+Q: What is dense-lm?
+A: A small character-level language model packed into one data: URL. The
+link holds the page, the inference engine and the weights.
+
+Q: Does it need a server?
+A: No. Paste the link into the address bar and everything runs in the tab.
+
+Q: How big is the default model?
+A: 448,608 parameters, stored at about 3.3 bits each.
+
+Q: Why characters instead of tokens?
+A: A token table would cost more bytes than the model saves by using it.
+65 to 97 characters fit in a tiny embedding.
+
+Q: Can it answer questions?
+A: Only in the style of whatever it was trained on. Train it on question
+and answer text and it will write question and answer text.
+
+Q: How long does it remember?
+A: Each layer sees the last 128 characters of its own input. Deeper layers
+reach a little further back.
+
+Q: Why does the link not open when I click it?
+A: Browsers block a page from opening a data: link. Paste it into the
+address bar or save it as a bookmark.
+
+Q: How do I train it on my own notes?
+A: Write a corpus spec that points at your folders, run prepare.py, then
+train.py on the prepared directory.
+
+Q: What happens to characters it has never seen?
+A: When you type one into the page, it is read as a space. When the corpus
+builder finds one in your files, it stops and lists it.
+
+Q: Is the output the same on every computer?
+A: Yes, for the same seed and prompt. The engine only uses operations that
+WebAssembly defines exactly, and computes exp itself.
+
+Q: Can I make the link shorter?
+A: Train a smaller model, or fewer layers. Halving the width roughly
+quarters the bytes.
+
+Q: What should I not put in the corpus?
+A: Anything you would not publish. A small model can still repeat whole
+lines from its training text, and the link is a copy of the model.

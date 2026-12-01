@@ -1,0 +1,50 @@
+{
+ "name": "spongebob-patty-plain-local",
+ "settings": {
+  "chunk_chars": 4096,
+  "val_fraction": 0.05,
+  "separator": "\n\n",
+  "charset": "ascii",
+  "extra_chars": "",
+  "maps": [
+   "newlines"
+  ],
+  "on_unknown": "error",
+  "dedupe": true,
+  "vocab": "charset",
+  "memo_every": 320,
+  "memo_chars": 160
+ },
+ "sources": [
+  {
+   "name": "patty-plain",
+   "path": "patty-plain",
+   "repeat": 1,
+   "files": 3000,
+   "chars": 3076273,
+   "val_chars": 210852,
+   "train_chars": 3985327,
+   "train_share": 0.9986
+  }
+ ],
+ "hidden_skipped": 0,
+ "mapped": {},
+ "dropped": {},
+ "duplicates": [],
+ "binary_skipped": [],
+ "memo": {
+  "every": 320,
+  "chars": 160,
+  "mark": "\u001d",
+  "join": " | ",
+  "count": 7934
+ },
+ "chunks": 3000,
+ "val_chunks": 150,
+ "train_chars": 3991025,
+ "val_chars": 211150,
+ "vocab_size": 98,
+ "vocab_unused": "\t\"#$%&*+-/0123456789;<=>@VXZ\\^_`{}~",
+ "train_sha256": "f0064a50154896c2bdbf21658398901c6b5a6eef2c5575197017ee5d3d00a6d7",
+ "val_sha256": "ee7eb0ab6d3f58bd25573b651c09db55d6cca69113d3742ad7b2841fd343f57f"
+}

@@ -1,0 +1,9 @@
+# Building and verifying links. wasmtime and zopfli are pinned because a
+# different assembler or compressor version changes the bytes of the link.
+numpy>=2.0
+wasmtime==51.0.0
+zopfli==0.4.3
+
+# Training and verifying models. For CPU-only installs:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.6

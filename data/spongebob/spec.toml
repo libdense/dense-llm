@@ -1,0 +1,19 @@
+# Local test corpus: original episode scripts featuring the SpongeBob
+# SquarePants cast. For local measurement only. The characters belong to
+# their rights holders; do not commit this folder or publish a link
+# trained on it. data/ is git-ignored in dense-llm.
+#
+#   python3 tools/prepare.py data/spongebob/spec.toml --out corpora/spongebob
+
+name = "spongebob-local"
+chunk_chars = 2048
+val_fraction = 0.1
+separator = "\n\n"
+maps = ["newlines", "bom", "typographic"]
+on_unknown = "error"
+vocab = "charset"
+
+[[source]]
+name = "episodes"
+path = "episodes"
+include = ["*.txt"]

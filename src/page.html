@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright 2026 Merlin Numa <https://yggengine.com/contact> <https://github.com/libdense/dense-lm> -->
+<!-- Every line is trimmed and joined by tools/build.py, so statements end in , or ; and there are no // comments. -->
+<!-- tools/session.py is the same logic in Python; tools/open_url.py checks the two agree through dl(). -->
+<title>dense-lm</title>
+<body style="margin:0;background:#12141a">
+<textarea id=t spellcheck=false style="box-sizing:border-box;width:100%;height:100vh;padding:6vh 9vw;border:0;outline:0;resize:none;color-scheme:dark;background:#12141a;color:#efe7d3;font:20px/1.5 Liberation Serif,Georgia,serif"></textarea>
+<div style="position:fixed;right:14px;bottom:8px;color:#8a8474;font:12px monospace">dense-lm | type, pause, it continues | Tab: more | Esc: stop</div>
+<script>
+(async()=>{
+let C={{CHARS}},U={{UNK}},E={{MEMO_EVERY}},HC={{MEMO_CHARS}},J={{MEMO_JOIN}},
+e=(await WebAssembly.instantiate(await new Response(new Response(Uint8Array.from(atob("{{B64}}"),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())).instance.exports,
+B=new Uint8Array(e.m.buffer),K=String.fromCharCode(29),S=[...C],R=new Map,Q=new Map,
+NL=C.indexOf("\n"),MK=C.indexOf(K),NM=e.kn.value,LS=e.kl.value,
+X=/[\x1c-\x1f]|[ ]?[A-Za-z]+|[ ]?[0-9]+|[ ]?[^A-Za-z0-9 \n\x1c-\x1f]+|\n|[ ]/g,
+V,M,cur,P,cnt,txt,n,h,i;
+for(i=0;i<NM;i++){let o=e.kt.value+4*i,a=B[o]|B[o+1]<<8,b=B[o+2]|B[o+3]<<8;R.set(a+","+b,i);S.push(S[a]+S[b])}
+V=S.length;M=new Float32Array(e.m.buffer,e.km.value,V);
+let bp=w=>{let r=Q.get(w);if(r)return r;r=[...w].map(x=>C.indexOf(x));
+for(;;){let b=-1,j=-1;for(let k=0;k<r.length-1;k++){let q=R.get(r[k]+","+r[k+1]);if(q!==undefined&&(b<0||q<b)){b=q;j=k}}
+if(b<0)break;let a=r[j],z=r[j+1],o=[];for(let k=0;k<r.length;k++)if(k<r.length-1&&r[k]==a&&r[k+1]==z){o.push(C.length+b);k++}else o.push(r[k]);r=o}
+Q.set(w,r);return r},
+en=s=>(s.match(X)||[]).flatMap(bp),
+cl=t=>[...t].map(x=>x!=K&&C.includes(x)?x:U).join(""),
+hd=t=>{let l=t.split("\n").filter(x=>x.replace(/[ \t]/g,"")),r=(l[0]||"").slice(0,HC);for(let k=1;k<l.length;k++){let q=r+J+l[k];if(q.length>HC)break;r=q}return r},
+mm=t=>{if(!E)return[t,t.length];let w=hd(t),o="",q=0;for(let l of t.split(/(?<=\n)/)){if(!l)continue;o+=l;q+=l.length;if(l.endsWith("\n")&&q>=E){o+=K+w+K+"\n";q=0}}return[o,q]},
+mk=()=>{for(let k=0;k<V;k++){let w=S[k],ok=k!=MK;if(ok&&cur==NL&&LS)ok=B[LS+(k>>3)]>>(k&7)&1;if(ok&&P)ok=w.startsWith(P)||P.startsWith(w);M[k]=ok?1:0}},
+st=t=>{e.p.value=0;txt=t=cl(t);P="";cnt=0;cur=NL<0?0:NL;if(!t)return;let[s,q]=mm(t),ch=s.match(X)||[];cnt=q;
+if(NM&&ch.length&&ch.at(-1)!="\n")P=ch.pop();let ids=ch.flatMap(bp);if(!ids.length)return;cur=ids.pop();for(let k of ids)e.f(k)},
+sp=T=>{mk();let k=e.s(cur,T),w=S[k],o=w;if(P){if(P.startsWith(w)){P=P.slice(w.length);o=""}else{o=w.slice(P.length);P=""}}
+txt+=o;cnt+=o.length;cur=k;
+if(E&&o.endsWith("\n")&&cnt>=E){let m=en(K+hd(txt)+K+"\n");e.f(cur);for(let j=0;j<m.length-1;j++)e.f(m[j]);cur=m.at(-1);cnt=0}
+return o},
+g=()=>{st(t.value);n={{BUDGET}}},
+f=()=>{for(let k={{RATE}};n>0&&k--;){let o=sp({{TEMP}});t.value+=o;n-=o.length||1}n>0&&(t.scrollTop=1e9);requestAnimationFrame(f)};
+window.dl=(s,c,T,z)=>{n=0;e.z.value=z;st(s);let o="";for(let j=0;j<c;j++)o+=sp(T);return o};
+e.z.value=Date.now()|1;
+t.oninput=()=>{n=0;clearTimeout(h);h=setTimeout(g,{{PAUSE}})};
+t.onkeydown=k=>{k.key=="Tab"?(k.preventDefault(),g()):k.key=="Escape"&&(n=0)};
+g();f()
+})()
+</script>

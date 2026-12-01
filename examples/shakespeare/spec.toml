@@ -1,0 +1,22 @@
+# TinyShakespeare as a prepared corpus.
+#
+# Fetch the text first (it is not stored in this repository):
+#   mkdir -p data
+#   curl -L -o data/input.txt https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
+#
+# Then:
+#   python3 tools/prepare.py examples/shakespeare/spec.toml --out corpora/shakespeare
+#
+# The shipped Shakespeare models were trained on data/input.txt directly,
+# which holds out the last 10% of the file instead. Prepared and plain
+# corpora give different validation sets, so their losses do not compare.
+
+name = "shakespeare"
+chunk_chars = 4096
+val_fraction = 0.1
+maps = ["newlines"]
+vocab = "corpus"
+
+[[source]]
+name = "plays"
+path = "../../data/input.txt"

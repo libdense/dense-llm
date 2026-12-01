@@ -1,0 +1,18 @@
+# Local test corpus: generated Krabby Patty scenes (data/spongebob/gen_patty.py).
+# Local measurement only; do not commit or publish anything built from it.
+#
+#   python3 data/spongebob/gen_patty.py --out data/spongebob/patty-ticket --count 3000 --ticket
+#   python3 tools/prepare.py data/spongebob/patty-spec.toml --out corpora/spongebob-patty-ticket
+
+name = "spongebob-patty-ticket-local"
+chunk_chars = 4096
+val_fraction = 0.05
+separator = "\n\n"
+maps = ["newlines"]
+on_unknown = "error"
+vocab = "charset"
+
+[[source]]
+name = "patty-ticket"
+path = "patty-ticket"
+include = ["*.txt"]

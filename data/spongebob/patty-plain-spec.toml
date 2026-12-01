@@ -1,0 +1,25 @@
+# Local test corpus: the plain Krabby Patty scenes of runs 1 to 3 (no ticket
+# lines, names sharing initials), with memo lines from the corpus builder
+# instead. Local measurement only; do not commit or publish anything built
+# from it.
+#
+#   python3 data/spongebob/gen_patty.py --out data/spongebob/patty-plain --count 3000 --names shared
+#   python3 tools/prepare.py data/spongebob/patty-plain-spec.toml --out corpora/spongebob-patty-plain
+
+name = "spongebob-patty-plain-local"
+chunk_chars = 4096
+val_fraction = 0.05
+separator = "\n\n"
+maps = ["newlines"]
+on_unknown = "error"
+vocab = "charset"
+
+# The first lines of a scene (title, setting, the customer's order) fit in
+# 160 characters; restating them every 320 keeps the order in view.
+memo_every = 320
+memo_chars = 160
+
+[[source]]
+name = "patty-plain"
+path = "patty-plain"
+include = ["*.txt"]
